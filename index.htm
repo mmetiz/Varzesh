@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c8cff">
+<title>بازی ورزش ششم دبستان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#243052;--glass:rgba(255,255,255,.78);--line:rgba(255,255,255,.8);--shadow:0 16px 42px rgba(48,65,125,.18)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(135deg,#b8e9ff 0%,#d9d4ff 48%,#ffe4c9 100%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;z-index:-1}
+body:before{width:260px;height:260px;background:#fff2a8;top:-80px;right:-60px}
+body:after{width:300px;height:300px;background:#9eead6;bottom:-130px;left:-80px}
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ball{position:absolute;font-size:clamp(35px,8vw,72px);opacity:.45;animation:float 7s ease-in-out infinite}
+.ball.one{top:12%;left:5%}.ball.two{top:62%;right:4%;animation-delay:-2s}.ball.three{top:28%;right:8%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
+.wrap{width:min(720px,100%);margin:auto;padding:20px 16px 14px;min-height:100vh;display:flex;flex-direction:column}
+header{text-align:center;padding:8px 0 14px}
+.logo{font-size:clamp(38px,9vw,64px);line-height:1.2}
+h1{font-size:clamp(23px,5vw,34px);margin:5px 0;color:#354b91;font-weight:900}
+.subtitle{margin:0;color:#52618b;font-size:14px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,5vw,30px);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:auto 0}
+.screen{display:none}.screen.active{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.center{text-align:center}
+h2{font-size:clamp(21px,5vw,28px);margin:0 0 14px;color:#354b91}
+p{line-height:1.9}
+input{width:100%;padding:16px 18px;border:2px solid #d5dcff;border-radius:17px;font:inherit;font-size:18px;background:rgba(255,255,255,.88);outline:none;text-align:center}
+input:focus{border-color:#7188ee;box-shadow:0 0 0 4px #7188ee22}
+.btn{border:0;border-radius:18px;padding:15px 22px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:54px;transition:transform .15s,filter .15s;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.primary{color:white;background:linear-gradient(135deg,#7187f4,#8e69d8);box-shadow:0 8px 18px #7187f455}
+.secondary{background:#fff;color:#4d5eaa;border:2px solid #dce1ff}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hint{font-size:14px;color:#657094}
+.teacher{margin-top:auto;text-align:center;padding:15px 0 5px;color:#52618b;font-size:13px;font-weight:700}
+.progress{height:12px;background:#e8eaff;border-radius:99px;overflow:hidden;margin:12px 0 18px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#61cbb3,#7187f4);border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px;color:#596895}
+.question{font-size:clamp(20px,5vw,26px);font-weight:800;line-height:1.8;text-align:center;margin:15px 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:rgba(255,255,255,.86);border:2px solid #e1e5ff;border-radius:19px;padding:17px 10px;min-height:76px;font:inherit;font-size:17px;font-weight:800;color:#394a83;cursor:pointer;touch-action:manipulation}
+.option:focus-visible,.btn:focus-visible{outline:4px solid #ffbd59;outline-offset:3px}
+.option:disabled{opacity:.75;cursor:default}
+.option.correct{border-color:#42b99a;background:#ddfff2}
+.option.wrong{border-color:#f28b91;background:#fff0f0}
+.feedback{min-height:72px;margin:15px 0 0;padding:12px;border-radius:17px;text-align:center;font-weight:800;line-height:1.7;background:rgba(255,255,255,.58)}
+.feedback.good{color:#14785f}.feedback.try{color:#a64e58}
+.bigsticker{font-size:42px;display:block}
+.result-score{font-size:clamp(38px,10vw,58px);font-weight:900;color:#5368c6;margin:4px}
+.stars{font-size:32px;letter-spacing:5px}
+.smallnote{font-size:13px;color:#687496}
+@media(max-width:390px){.options{grid-template-columns:1fr}.wrap{padding:12px}.panel{border-radius:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><span class="ball one">⚽</span><span class="ball two">🏀</span><span class="ball three">⭐</span></div>
+<div class="wrap">
+<header><div class="logo">🏃‍♀️ 🏅 🤸</div><h1>ماجراجویی ورزش</h1><p class="subtitle">بازی شاد و ساده‌ی ورزش پایه ششم</p></header>
+
+<main class="panel">
+<section id="welcome" class="screen active center">
+ <div style="font-size:58px">🌈🏃‍♂️</div>
+ <h2>سلام قهرمان!</h2>
+ <p>با هم چند پرسش کوتاه ورزشی را جواب می‌دهیم. آماده‌ای؟</p>
+ <label for="studentName" style="display:block;font-weight:800;margin:15px 0 8px">نام دانش‌آموز</label>
+ <input id="studentName" type="text" maxlength="30" placeholder="نامت را اینجا بنویس" autocomplete="given-name">
+ <p class="hint">هر پرسش را با آرامش بخوان و یکی از گزینه‌ها را انتخاب کن.</p>
+ <div class="btnrow"><button class="btn primary" id="startBtn">شروع بازی 🚀</button></div>
+</section>
+
+<section id="quiz" class="screen">
+ <div class="meta"><span id="studentLabel">دانش‌آموز</span><span id="counter">پرسش ۱ از ۸</span></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="question" id="questionText"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite">یکی از پاسخ‌ها را انتخاب کن 🌟</div>
+ <div class="btnrow"><button class="btn primary" id="nextBtn" style="display:none">پرسش بعدی ←</button></div>
+</section>
+
+<section id="result" class="screen center">
+ <div style="font-size:58px" id="resultSticker">🏆</div>
+ <h2 id="resultTitle">آفرین قهرمان!</h2>
+ <p id="resultMessage"></p>
+ <div class="result-score" id="scoreText">۰ از ۸</div>
+ <div class="stars" id="starText">⭐⭐⭐</div>
+ <p class="smallnote" id="nameResult"></p>
+ <div class="btnrow">
+  <button class="btn primary" id="againBtn">بازی دوباره 🔄</button>
+  <button class="btn secondary" id="homeBtn">صفحه‌ی آغاز</button>
+ </div>
+</section>
+</main>
+<footer class="teacher">آموزگار: خانم دلیری</footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const questions=[
+ {q:'قبل از شروع ورزش، بهتر است چه کاری انجام دهیم؟',a:['گرم کردن بدن','خوابیدن','خوردن خوراکی زیاد','نشستن طولانی'],c:0,why:'گرم کردن، بدن را برای حرکت آماده می‌کند.'},
+ {q:'کدام کار به سلامت بدن کمک می‌کند؟',a:['تحرک و بازی','نشستن تمام روز','کم‌خوابی','نوشیدن نوشابه به جای آب'],c:0,why:'فعالیت بدنی منظم به سلامت بدن کمک می‌کند.'},
+ {q:'هنگام ورزش، اگر تشنه شدیم چه کنیم؟',a:['کمی آب بنوشیم','به دویدن سریع ادامه دهیم','آب نخوریم','نفس را نگه داریم'],c:0,why:'نوشیدن آب در زمان مناسب به بدن کمک می‌کند.'},
+ {q:'برای بازی گروهی کدام رفتار بهتر است؟',a:['رعایت نوبت','هل دادن دوستان','دعوا کردن','رعایت نکردن قانون'],c:0,why:'نوبت‌گیری و رعایت قانون، بازی را برای همه لذت‌بخش می‌کند.'},
+ {q:'کدام وسیله برای بازی فوتبال است؟',a:['توپ فوتبال','راکت تنیس','طناب','حلقه'],c:0,why:'در فوتبال از توپ فوتبال استفاده می‌کنیم.'},
+ {q:'بعد از ورزش بهتر است چه کنیم؟',a:['آرام کردن بدن و استراحت','شروع فوری یک ورزش سنگین','نخوردن آب','بی‌توجهی به خستگی'],c:0,why:'حرکت آرام و استراحت کوتاه به برگشت بدن به حالت عادی کمک می‌کند.'},
+ {q:'برای حفظ ایمنی هنگام ورزش چه چیزی مهم است؟',a:['گوش دادن به مربی','بازی در جای خطرناک','استفاده نادرست از وسایل','بی‌توجهی به اطراف'],c:0,why:'گوش دادن به مربی و توجه به محیط، ایمنی را بیشتر می‌کند.'},
+ {q:'کدام گزینه یک فعالیت بدنی است؟',a:['پیاده‌روی','تماشای تلویزیون','بازی با گوشی در حالت نشسته','خوابیدن'],c:0,why:'پیاده‌روی یک فعالیت بدنی ساده و مفید است.'}
+];
+const $=id=>document.getElementById(id);
+let name='',index=0,score=0,locked=false;
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function sound(ok){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const notes=ok?[660,880,990]:[240,190];notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.13+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.13+.17);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.13);o.stop(ctx.currentTime+i*.13+.19)});setTimeout(()=>ctx.close(),800)}catch(e){}
+}
+function start(){name=$('studentName').value.trim()||'قهرمان';index=0;score=0;$('studentLabel').textContent='🌟 '+name;show('quiz');render()}
+function render(){
+ locked=false;const item=questions[index];$('counter').textContent=`پرسش ${fa(index+1)} از ${fa(questions.length)}`;$('progressBar').style.width=(index/questions.length*100)+'%';$('questionText').textContent=item.q;$('feedback').className='feedback';$('feedback').innerHTML='یکی از پاسخ‌ها را انتخاب کن 🌟';$('nextBtn').style.display='none';
+ const box=$('options');box.innerHTML='';item.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='option';b.textContent=answer;b.addEventListener('click',()=>choose(i,b));box.appendChild(b)});
+}
+function choose(choice,button){
+ if(locked)return;locked=true;const item=questions[index],buttons=[...$('options').children],ok=choice===item.c;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct')});if(!ok)button.classList.add('wrong');else score++;
+ sound(ok);$('feedback').className='feedback '+(ok?'good':'try');$('feedback').innerHTML=`<span class="bigsticker">${ok?'🎉⭐':'💛🌱'}</span>${ok?'آفرین! پاسخ درست است.':'اشکالی ندارد؛ با هم یاد می‌گیریم.'}<br>${item.why}`;
+ $('nextBtn').textContent=index===questions.length-1?'دیدن نتیجه 🏅':'پرسش بعدی ←';$('nextBtn').style.display='inline-block';
+}
+function finish(){
+ show('result');$('progressBar').style.width='100%';$('scoreText').textContent=`${fa(score)} از ${fa(questions.length)}`;$('nameResult').textContent='آفرین '+name+'!';
+ let msg,sticker,stars;if(score>=7){msg='فوق‌العاده بود! دانسته‌های ورزشی‌ات عالی است. به تلاش و یادگیری ادامه بده!';sticker='🏆';stars='⭐⭐⭐'}else if(score>=4){msg='خیلی خوب تلاش کردی! با کمی تمرین، پاسخ‌های بیشتری را درست می‌دهی.';sticker='🌟';stars='⭐⭐'}else{msg='از تلاش تو خوشحالیم! هر بار تمرین کنی چیزهای تازه‌ای یاد می‌گیری. دوباره امتحان کن!';sticker='🌱';stars='⭐'}
+ $('resultMessage').textContent=msg;$('resultSticker').textContent=sticker;$('starText').textContent=stars;sound(true);
+}
+$('startBtn').addEventListener('click',start);
+$('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+$('nextBtn').addEventListener('click',()=>{if(index<questions.length-1){index++;render()}else finish()});
+$('againBtn').addEventListener('click',start);
+$('homeBtn').addEventListener('click',()=>show('welcome'));
+})();
+</script>
+</body>
+</html>
